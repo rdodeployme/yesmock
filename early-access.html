@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Early Access — YES.com</title>
+  <meta name="description" content="Join the YES early access waitlist. Free, no card required. Just your email and your place in line." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Early access page ── */
+    body { background: var(--color-bg-base); }
+
+    /* Minimal nav for conversion pages */
+    .nav-minimal .nav-links { display: none; }
+    .nav-minimal .nav-toggle { display: none; }
+
+    /* Hero — full bleed calm */
+    .access-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem var(--container-pad) 5rem;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 30%, rgba(165,180,252,0.14) 0%, rgba(110,231,223,0.06) 40%, transparent 70%);
+      position: relative;
+      overflow: hidden;
+    }
+    .access-hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(165,180,252,0.08), transparent 70%);
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .access-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 1rem;
+      border-radius: 99px;
+      border: 1px solid rgba(165,180,252,0.3);
+      background: rgba(165,180,252,0.08);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-lavender);
+      margin-bottom: 2rem;
+    }
+    .access-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-sage);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .access-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--color-text-primary);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      max-width: 700px;
+    }
+    .access-hero h1 em {
+      font-style: italic;
+      color: var(--color-lavender);
+    }
+    .access-hero p {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* Form card */
+    .access-form-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+      text-align: left;
+    }
+    .form-field {
+      margin-bottom: 1.25rem;
+    }
+    .form-field label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text-muted);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.03em;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: var(--color-bg-raised);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 0.875rem 1rem;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text-primary);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+      box-sizing: border-box;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: var(--color-text-muted);
+      opacity: 0.6;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: rgba(165,180,252,0.5);
+      box-shadow: 0 0 0 3px rgba(165,180,252,0.1);
+    }
+    .form-field textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+    .form-field select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .form-field select option { background: #1a1c2a; }
+    .form-optional {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      opacity: 0.6;
+      margin-left: 0.375rem;
+    }
+    .form-divider {
+      margin: 1.5rem 0;
+      border: none;
+      border-top: 1px solid var(--color-border);
+    }
+    .form-optional-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      opacity: 0.5;
+      margin-bottom: 1rem;
+    }
+    .form-submit {
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+    .form-note {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+    .form-note a {
+      color: var(--color-lavender);
+      text-decoration: none;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 1rem 0;
+    }
+    .form-success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(110,231,223,0.15);
+      border: 1px solid rgba(110,231,223,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.625rem;
+      font-weight: 300;
+      color: var(--color-text-primary);
+      margin-bottom: 0.75rem;
+    }
+    .form-success h3 em { font-style: italic; color: var(--color-sage); }
+    .form-success p {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    /* What happens next */
+    .next-section {
+      padding: 6rem var(--container-pad);
+      background: var(--color-bg-raised);
+    }
+    .next-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 3rem auto 0;
+    }
+    .next-step {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    .next-step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(165,180,252,0.12);
+      border: 1px solid rgba(165,180,252,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-lavender);
+      margin: 0 auto 1.25rem;
+    }
+    .next-step h3 {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .next-step p {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    /* Reassurance */
+    .reassure-section {
+      padding: 5rem var(--container-pad);
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .reassure-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 300;
+      color: var(--color-text-primary);
+      margin-bottom: 1.25rem;
+      line-height: 1.25;
+    }
+    .reassure-section h2 em { font-style: italic; color: var(--color-lavender); }
+    .reassure-section p {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .reassure-list {
+      list-style: none;
+      text-align: left;
+      margin: 2rem auto 0;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .reassure-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+    }
+    .reassure-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(110,231,223,0.15);
+      border: 1px solid rgba(110,231,223,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .reassure-check svg { width: 10px; height: 10px; }
+
+    @media (max-width: 768px) {
+      .next-steps { grid-template-columns: 1fr; }
+      .access-form-card { padding: 1.75rem; }
+      .access-hero { padding: 7rem var(--container-pad) 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Nav -->
+  <nav class="nav nav-minimal" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">Y</div>
+        <span class="nav-logo-text">YES<span class="nav-logo-dot">.</span>com</span>
+      </a>
+      <div style="display:flex;gap:1rem;align-items:center;">
+        <a href="index.html" style="font-family:var(--font-body);font-size:0.875rem;color:var(--color-text-muted);text-decoration:none;">← Back to site</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero + Form -->
+  <section class="access-hero">
+    <div class="access-badge reveal">
+      <span class="access-badge-dot"></span>
+      Building in the open · Join us
+    </div>
+    <h1 class="reveal reveal-delay-1">Help us build this <em>right.</em></h1>
+    <p class="reveal reveal-delay-2">YES is a concept in active development. We're building it with the people it's designed for — not after. Join the list and help shape what this becomes.</p>
+
+    <div class="access-form-card reveal reveal-delay-3" id="formCard">
+      <form id="waitlistForm" onsubmit="handleSubmit(event)" novalidate>
+        <div class="form-field">
+          <label for="email">Email address <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <hr class="form-divider" />
+        <p class="form-optional-label">Optional — helps us shape the product</p>
+
+        <div class="form-field">
+          <label for="how">How you heard about YES <span class="form-optional">(optional)</span></label>
+          <select id="how" name="how">
+            <option value="" disabled selected>Select one</option>
+            <option>A friend or community</option>
+            <option>Social media</option>
+            <option>Neurodivergent community or forum</option>
+            <option>Newsletter or blog</option>
+            <option>Search engine</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="context">Anything you'd like us to know <span class="form-optional">(optional)</span></label>
+          <textarea id="context" name="context" placeholder="What would YES need to do for you to use it? No wrong answers."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg form-submit">
+          Join the Build
+        </button>
+
+        <p class="form-note">
+          By joining, you agree to our <a href="#">Privacy Policy</a>.
+          We'll only email you about YES — never anything else.
+          Unsubscribe any time, no questions asked.
+        </p>
+      </form>
+
+      <!-- Success state -->
+      <div class="form-success" id="formSuccess">
+        <div class="form-success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3>You're <em>in.</em></h3>
+        <p>You're in. We'll be in touch as YES takes shape — sharing progress, asking for input, and letting you know when access opens. No spam, no pressure.</p>
+        <br />
+        <p style="font-size:0.8125rem;opacity:0.6;">In the meantime, feel free to explore the site or share YES with someone you think might need it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Happens Next -->
+  <section class="next-section">
+    <div class="section-header text-center reveal">
+      <p class="section-eyebrow">What happens next</p>
+      <h2 class="display-3">What being on the list <em>actually means.</em></h2>
+    </div>
+    <div class="next-steps">
+      <div class="next-step reveal reveal-delay-1">
+        <div class="next-step-num">1</div>
+        <h3>You get a confirmation</h3>
+        <p>A quiet email confirming you're on the list. No onboarding sequence. No daily emails. Just one.</p>
+      </div>
+      <div class="next-step reveal reveal-delay-2">
+        <div class="next-step-num">2</div>
+        <h3>We build with community input</h3>
+        <p>YES is being shaped right now. We'll share what we're building and occasionally ask for your perspective. Always optional.</p>
+      </div>
+      <div class="next-step reveal reveal-delay-3">
+        <div class="next-step-num">3</div>
+        <h3>Access opens</h3>
+        <p>When YES is ready to open, you'll be among the first to know. We're not rushing this. It'll be ready when it's right.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reassurance -->
+  <section class="reassure-section">
+    <h2 class="reveal">Things we <em>commit to</em> right now.</h2>
+    <p class="reveal reveal-delay-1">We know handing over your email requires trust. Here's what you can expect from us.</p>
+    <ul class="reassure-list">
+      <li class="reveal reveal-delay-1">
+        <span class="reassure-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        We will not sell or share your email with anyone
+      </li>
+      <li class="reveal reveal-delay-2">
+        <span class="reassure-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        We will not send daily, weekly, or promotional emails
+      </li>
+      <li class="reveal reveal-delay-3">
+        <span class="reassure-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        We will not use dark patterns to keep you subscribed
+      </li>
+      <li class="reveal reveal-delay-4">
+        <span class="reassure-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-sage)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        You can remove yourself at any time — one click, always visible
+      </li>
+    </ul>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer style="padding:2.5rem var(--container-pad);border-top:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+    <div style="display:flex;align-items:center;gap:0.625rem;">
+      <div class="nav-logo-mark" style="font-size:0.9rem;">Y</div>
+      <span class="nav-logo-text" style="font-size:0.875rem;">YES<span class="nav-logo-dot">.</span>com</span>
+    </div>
+    <p style="font-family:var(--font-body);font-size:0.8125rem;color:var(--color-text-muted);">
+      <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a>
+    </p>
+    <p style="font-family:var(--font-body);font-size:0.8125rem;color:var(--color-text-muted);">
+      © 2025 YES.com
+    </p>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if (!email || !email.includes('@')) {
+        document.getElementById('email').focus();
+        document.getElementById('email').style.borderColor = 'rgba(192,143,160,0.6)';
+        return;
+      }
+      // Show success state
+      document.getElementById('waitlistForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
